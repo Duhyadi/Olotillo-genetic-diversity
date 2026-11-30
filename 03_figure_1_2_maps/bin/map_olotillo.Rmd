@@ -52,11 +52,11 @@ Distribution of Olotillo according to Perales & Golicher (2014) + points for Olo
 # --- Create the map -----------------------------------------
 map1 <- ggplot() +
   geom_sf(data = mexico, colour = "grey", fill = NA) + # shape mexico
-  geom_sf(data = distribution, colour = "blue", fill = NA, size = 0.2) + # shape distribution
-  geom_point(data = olotillo.PGMN, aes(x = longitud, y = latitud), size = 0.5, colour = "black") +
+  geom_sf(data = distribution, colour = "purple", fill = NA, size = 0.2) + # shape distribution
+  #geom_point(data = olotillo.PGMN, aes(x = longitude, y = latitude), size = 0.5, colour = "black") +
   geom_point(data = olotillo.points, aes(x = longitude, y = latitude, shape = Race, color = Race), size = 1.5) +
   scale_shape_manual(values = c(15, 17, 16, 18)) +
-  scale_color_manual(values = c("purple", "green", "red", "orange")) +
+  scale_color_manual(values = c("red", "green", "blue", "orange")) +
   theme_void()
 # --- Show map -----------------------------------------
 map1
