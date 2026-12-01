@@ -8,26 +8,45 @@ wget https://raw.githubusercontent.com/Duhyadi/Olotillo-genetic-diversity/main/0
 zcat mixplates_filtered_2x.vcf.gz | head
 ```
 
-`
-zcat mixplates_filtered_2x.vcf.gz | head -n 20`
+```
+zcat mixplates_filtered_2x.vcf.gz | head -n 20
+```
 
+```
 zcat mixplates_filtered_2x.vcf.gz | grep -v '^##' | head
+```
 
+```
 zcat mixplates_filtered_2x.vcf.gz | grep '^#CHROM' | cut -f10-59 | tr '\t' '\n' | nl
+```
 
+```
 vcftools --version
+```
 
+```
 zcat mixplates_filtered_2x.vcf.gz   | grep "^#CHROM"   | tr '\t' '\n'   | grep '^CHIS'   > CHIS_individuals.txt
+```
 
+```
 head CHIS_individuals.txt
+```
 
+```
 wc -l CHIS_individuals.txt
+```
 
+```
 vcftools   --gzvcf mixplates_filtered_2x.vcf.gz   --keep CHIS_individuals.txt   --het   --out CHIS_het
+```
 
+```
 head CHIS_het.het
+```
 
+```
 zcat mixplates_filtered_2x.vcf.gz   | grep "^#CHROM"   | tr '\t' '\n'   | grep '^CHIS_L'   > CHIS_L_individuals.txt
+```
 
 
 
