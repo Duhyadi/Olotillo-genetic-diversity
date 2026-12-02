@@ -7,10 +7,6 @@ wget https://raw.githubusercontent.com/Duhyadi/Olotillo-genetic-diversity/main/0
 
 The wget command downloads the mixplates_filtered_2x.vcf.gz file directly from the Olotillo-genetic-diversity GitHub repository and saves it in the current working directory, preserving its compressed format (.gz).
 
-```bash
-# Display the column header and the first nine variant records of the VCF file, excluding metadata lines
-zcat mixplates_filtered_2x.vcf.gz | grep -v '^##' | head
-```
 
 ```bash
 # Extract and enumerate the first 50 sample identifiers from the VCF column header
