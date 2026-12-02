@@ -52,11 +52,12 @@ zcat mixplates_filtered_2x.vcf.gz   | grep "^#CHROM"   | tr '\t' '\n'   | grep '
 ```
 
 ```bash
+# Display the first 10 sample identifiers from the CHIS individuals list
 head CHIS_individuals.txt
 ```
 
 ```bash
-# Display the first 10 sample identifiers from the CHIS individuals list
+# Count the total number of individuals in the CHIS sample list
 wc -l CHIS_individuals.txt
 ```
 
