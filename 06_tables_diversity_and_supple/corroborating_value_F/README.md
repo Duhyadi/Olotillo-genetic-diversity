@@ -71,17 +71,17 @@ head CHIS_het.het
 zcat mixplates_filtered_2x.vcf.gz   | grep "^#CHROM"   | tr '\t' '\n'   | grep '^CHIS_L'   > CHIS_L_individuals.txt
 ```
 
-```
+```bash
 wc -l CHIS_L_individuals.txt
 
 ```
 
 
-```
+```bash
 sort CHIS_R_individuals.txt | uniq -d
 ```
 
-```
+```bash
 vcftools   --gzvcf mixplates_filtered_2x.vcf.gz   --keep CHIS_R_individuals.txt   --het   --out CHIS_R_het
 ```
 
