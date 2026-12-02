@@ -31,18 +31,23 @@ Note: The -n 20 option displays the first 20 lines of the file, not the first 20
 
 
 ```
+# Display the column header and the first nine variant records of the VCF file, excluding metadata lines
 zcat mixplates_filtered_2x.vcf.gz | grep -v '^##' | head
 ```
 
+
 ```
+# Extract and enumerate the first 50 sample identifiers from the VCF column header
 zcat mixplates_filtered_2x.vcf.gz | grep '^#CHROM' | cut -f10-59 | tr '\t' '\n' | nl
 ```
 
 ```
+# Check the installed version of VCFtools
 vcftools --version
 ```
 
 ```
+# Extract sample identifiers beginning with "CHIS" from the VCF header and save them to a text file
 zcat mixplates_filtered_2x.vcf.gz   | grep "^#CHROM"   | tr '\t' '\n'   | grep '^CHIS'   > CHIS_individuals.txt
 ```
 
