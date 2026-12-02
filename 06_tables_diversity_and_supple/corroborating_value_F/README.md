@@ -19,8 +19,16 @@ This command is useful for performing an initial inspection of the VCF file, par
 Note: If the VCF file contains more than 10 metadata lines (##), this command will not display the column header (#CHROM) or the genotype data.
 
 ```
+# Display the first 20 lines of the compressed VCF file without decompressing it to disk
 zcat mixplates_filtered_2x.vcf.gz | head -n 20
 ```
+
+The zcat command reads the compressed VCF file (mixplates_filtered_2x.vcf.gz) and sends its decompressed content to standard output without modifying the original file. The pipe operator (|) redirects this output to the head command, while the -n 20 option specifies that only the first 20 lines should be displayed.
+
+This command is useful for inspecting the metadata and header structure of the VCF file in greater detail, including information about the file format, filtering criteria, and definitions of the INFO and FORMAT fields, when available.
+
+Note: The -n 20 option displays the first 20 lines of the file, not the first 20 SNPs, because metadata and header lines are also included in the count.
+
 
 ```
 zcat mixplates_filtered_2x.vcf.gz | grep -v '^##' | head
