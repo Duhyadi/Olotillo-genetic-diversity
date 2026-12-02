@@ -12,6 +12,15 @@ The wget command downloads the mixplates_filtered_2x.vcf.gz file directly from t
 # Extract and enumerate the first 50 sample identifiers from the VCF column header
 zcat mixplates_filtered_2x.vcf.gz | grep '^#CHROM' | cut -f10-59 | tr '\t' '\n' | nl
 ```
+This command extracts and enumerates the first 50 sample identifiers from the compressed VCF file (mixplates_filtered_2x.vcf.gz).
+- zcat mixplates_filtered_2x.vcf.gz: reads the compressed VCF file without decompressing it to disk.
+- grep '^#CHROM': extracts the column header containing the VCF field names and sample identifiers.
+- cut -f10-59: selects columns 10 to 59, corresponding to the first 50 samples. By default, cut uses tabs as field delimiters.
+- tr '\t' '\n': replaces tab characters with newline characters, displaying each sample identifier on a separate line.
+- nl: assigns a sequential line number to each sample identifier.
+This command is useful for inspecting sample identifiers, verifying their order within the VCF file, and checking sample identity before performing genetic diversity analyses.
+
+Note: The first nine columns of a VCF file containing genotype data correspond to the standard fields (#CHROM, POS, ID, REF, ALT, QUAL, FILTER, INFO, and FORMAT). Sample identifiers begin at column 10. Therefore, selecting columns 10 to 59 retrieves the first 50 sample identifiers, provided that the dataset contains at least 50 samples.
 
 ```bash
 # Check the installed version of VCFtools
