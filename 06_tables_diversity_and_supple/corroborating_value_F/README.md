@@ -56,14 +56,17 @@ head CHIS_individuals.txt
 ```
 
 ```bash
+# Display the first 10 sample identifiers from the CHIS individuals list
 wc -l CHIS_individuals.txt
 ```
 
 ```bash
+# Estimate individual inbreeding coefficients (F) for the CHIS population using VCFtools
 vcftools   --gzvcf mixplates_filtered_2x.vcf.gz   --keep CHIS_individuals.txt   --het   --out CHIS_het
 ```
 
 ```bash
+# Display the header and the first nine individual inbreeding coefficient records for the CHIS population
 head CHIS_het.het
 ```
 
