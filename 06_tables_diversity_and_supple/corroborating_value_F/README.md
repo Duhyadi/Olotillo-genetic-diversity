@@ -1,7 +1,7 @@
 Code used to recalculate genetic diversity values, focused on understanding the reasons behind the high F values.
 
 ```
-# Download the compressed VCF file containing the filtered SNP dataset from the GitHub repository
+*# Download the compressed VCF file containing the filtered SNP dataset from the GitHub repository*
 wget https://raw.githubusercontent.com/Duhyadi/Olotillo-genetic-diversity/main/01_data_general_SNPs/mixplates_filtered_2x.vcf.gz
 ```
 
