@@ -5,6 +5,8 @@ Code used to recalculate genetic diversity values, focused on understanding the 
 wget https://raw.githubusercontent.com/Duhyadi/Olotillo-genetic-diversity/main/01_data_general_SNPs/mixplates_filtered_2x.vcf.gz
 ```
 
+The wget command downloads the mixplates_filtered_2x.vcf.gz file directly from the Olotillo-genetic-diversity GitHub repository and saves it in the current working directory, preserving its compressed format (.gz).
+
 ```
 zcat mixplates_filtered_2x.vcf.gz | head
 ```
